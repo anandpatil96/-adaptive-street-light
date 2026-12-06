@@ -1,8 +1,6 @@
 <div align="center">
 
-# 💡 Adaptive Street Light Control System
-
-**A smart, schedule-aware street light controller built on the LPC2148 (ARM7) microcontroller**
+<img src="docs/banner.png" alt="Adaptive Streetlight Automation System banner" width="100%"/>
 
 ![MCU](https://img.shields.io/badge/MCU-LPC2148-blue)
 ![Language](https://img.shields.io/badge/Language-Embedded%20C-orange)
@@ -24,33 +22,21 @@ Everything can be changed at run time from a **4x4 keypad menu**, with no re-fla
 
 ## ✨ Features
 
-- ⏰ **RTC-based schedule** with overnight support (for example ON 18:00 to OFF 06:00)
-- 🌙 **LDR ambient light sensing** (10-bit ADC) with an adjustable threshold
-- 🖥️ **16x2 LCD** with two alternating screens: time/day/date and time/LDR/light status
-- 💡 **Custom bulb icon** stored in LCD CGRAM
-- ⌨️ **Keypad configuration menu**: set RTC time, date, ON time, OFF time and LDR threshold
-- 🔘 **Interrupt-driven menu entry** using a push button on EINT3
-- 🧩 **Modular code**: separate drivers for LCD, keypad, ADC, RTC, LDR, delay and interrupts
+* ⏰ **RTC-based schedule** with overnight support (for example ON 18:00 to OFF 06:00)
+* 🌙 **LDR ambient light sensing** (10-bit ADC) with an adjustable threshold
+* 🖥️ **16x2 LCD** with two alternating screens: time/day/date and time/LDR/light status
+* 💡 **Custom bulb icon** stored in LCD CGRAM
+* ⌨️ **Keypad configuration menu**: set RTC time, date, ON time, OFF time and LDR threshold
+* 🔘 **Interrupt-driven menu entry** using a push button on EINT3
+* 🧩 **Modular code**: separate drivers for LCD, keypad, ADC, RTC, LDR, delay and interrupts
 
 ## 🧠 How it works
 
-```mermaid
-flowchart TD
-    A[Power ON / Reset] --> B[System_Init]
-    B --> C{Menu button pressed?}
-    C -- Yes --> D[Enter Config Menu]
-    D --> E[Read RTC]
-    C -- No --> E
-    E --> F[Read LDR via ADC]
-    F --> G{Inside ON-OFF time window?}
-    G -- No --> H[Light OFF]
-    G -- Yes --> I{LDR value below threshold?}
-    I -- Yes --> J[Light ON]
-    I -- No --> H
-    H --> K[Update LCD]
-    J --> K
-    K --> C
-```
+1. On power-up the system initialises the LCD, keypad, ADC/LDR, RTC and EINT3 interrupt, and starts with the light OFF.
+2. In the main loop, if the menu button was pressed, the configuration menu opens.
+3. The RTC time and the LDR reading are read on every loop.
+4. The light is switched ON or OFF using the rule below.
+5. The LCD alternates between two screens (time/date and time/LDR status), about 0.5 s each.
 
 ### Decision rule
 
@@ -61,35 +47,35 @@ Light OFF =  otherwise
 
 ## 🔧 Hardware
 
-| Component | Details |
-|---|---|
-| Microcontroller | LPC2148 (ARM7TDMI-S), 12 MHz crystal, PCLK 15 MHz |
-| Display | 16x2 character LCD (8-bit mode) |
-| Input | 4x4 matrix keypad and one push button |
-| Sensor | LDR with voltage divider |
-| Output | LED or relay driver on P0.23 |
+|Component|Details|
+|-|-|
+|Microcontroller|LPC2148 (ARM7TDMI-S), 12 MHz crystal, PCLK 15 MHz|
+|Display|16x2 character LCD (8-bit mode)|
+|Input|4x4 matrix keypad and one push button|
+|Sensor|LDR with voltage divider|
+|Output|LED or relay driver on P0.23|
 
 ## 📍 Pin connections
 
-| Function | LPC2148 pins |
-|---|---|
-| LCD data D0-D7 | P0.8 - P0.15 |
-| LCD RS / RW / EN | P0.16 / P0.17 / P0.18 |
-| Keypad rows | P1.16 - P1.19 |
-| Keypad columns | P1.20 - P1.23 |
-| Street light output | P0.23 |
-| LDR input (AD0.1) | P0.28 |
-| Menu button (EINT3) | P0.30 |
+|Function|LPC2148 pins|
+|-|-|
+|LCD data D0-D7|P0.8 - P0.15|
+|LCD RS / RW / EN|P0.16 / P0.17 / P0.18|
+|Keypad rows|P1.16 - P1.19|
+|Keypad columns|P1.20 - P1.23|
+|Street light output|P0.23|
+|LDR input (AD0.1)|P0.28|
+|Menu button (EINT3)|P0.30|
 
 ## ⌨️ Keypad controls
 
-| Key | Action |
-|---|---|
-| `+` / `-` | Move to next / previous menu item |
-| `=` | Select or save |
-| `A` | Back or cancel |
-| `C` | Clear entered value |
-| `0-9` | Enter numbers |
+|Key|Action|
+|-|-|
+|`+` / `-`|Move to next / previous menu item|
+|`=`|Select or save|
+|`A`|Back or cancel|
+|`C`|Clear entered value|
+|`0-9`|Enter numbers|
 
 ## 📋 Configuration menu
 
@@ -103,16 +89,17 @@ CONFIG MENU
 └── 6. Exit Menu
 ```
 
-**Default settings:** ON 18:00, OFF 06:00, LDR threshold 250.
+**Default settings:** ON 18:00, OFF 06:00, LDR threshold 400.
 
 ## 📸 Demo
 
 <!-- Add your own pictures to docs/ and update the file names -->
-| LCD: time and date | LCD: LDR and light status | Config menu |
-|---|---|---|
-| ![](docs/lcd_time.jpg) | ![](docs/lcd_ldr.jpg) | ![](docs/menu.jpg) |
 
-🎥 **Demo video:** _add your YouTube link here_
+|LCD: time and date|LCD: LDR and light status|Config menu|
+|-|-|-|
+|![](docs/lcd_time.jpg)|![](docs/lcd_ldr.jpg)|![](docs/menu.jpg)|
+
+🎥 **Demo video:** *add your YouTube link here*
 
 ## 📁 Project structure
 
@@ -121,7 +108,7 @@ Adaptive-Street-Light-LPC2148/
 ├── src/        Source files: main, lcd, kpm, adc, ldr, rtc, eint, menu, delay, Startup.s
 ├── inc/        Header files
 ├── keil/       Keil uVision project and ready-to-flash HEX file
-├── docs/       Photos, circuit diagram, demo
+├── docs/       Banner, photos, circuit diagram, demo
 ├── .gitignore
 └── README.md
 ```
@@ -141,10 +128,10 @@ Keil uVision, Flash Magic, Embedded C, Proteus (simulation, optional)
 
 ## 🔮 Future improvements
 
-- Store settings in non-volatile memory so they survive power loss
-- Add GSM or IoT monitoring of light status
-- Use PWM for dimming instead of simple ON/OFF
-- Add fault detection for a failed lamp
+* Store settings in non-volatile memory so they survive power loss
+* Add GSM or IoT monitoring of light status
+* Use PWM for dimming instead of simple ON/OFF
+* Add fault detection for a failed lamp
 
 ## 👤 Author
 
