@@ -1,0 +1,35 @@
+ADAPTIVE STREETLIGHT AUTOMATION SYSTEM
+LIMITATIONS AND FUTURE ENHANCEMENTS
+
+1. IMPLEMENTATION STATUS
+The system has been built in Embedded C using Keil uVision for the LPC2148 ARM7 microcontroller, simulated in Proteus ISIS, and tested on physical LPC2148 hardware with core features verified. In Proteus, LPC2138 is used as a substitute because LPC2148 is not available in the simulation library.
+
+2. KEY LIMITATIONS & DESIGN NOTES
+
+2.1 MCU DIFFERENCE IN SIMULATION
+Proteus simulates an LPC2138 while the target hardware is an LPC2148. Keep this distinction in mind when reviewing simulation behavior or hex output.
+
+2.2 DELAY TIMING DIFFERENCES
+Software delays in Proteus ISIS may not match actual LPC2148 execution timing due to clock and simulation differences. Calibrate delays on the physical board.
+
+2.3 KEYPAD LAYOUT DIFFERENCES
+Numeric key positions on the physical 4x4 keypad (especially 1-3 and 7-9) can differ from Proteus. Verify mapping before relying on menu input.
+
+2.4 RTC BATTERY BACKUP BEHAVIOR
+With VBAT backup connected, the RTC retains time across power loss. Avoid running fixed SetRTCTimeInfo() and SetRTCDateInfo() calls on every boot so retained time is not overwritten.
+
+2.5 BOARD & HARDWARE DEPENDENCIES
+Pin assignments, clock setup, and electrical thresholds depend on the specific development board and sensor/LED wiring. Adjust pin/threshold definitions if moving to different hardware.
+
+3. POTENTIAL FUTURE UPGRADES
+- Wireless remote monitoring and control of streetlamps.
+- Central management across multiple streetlight poles.
+- Automatic fault alerts for failed LEDs or sensors.
+- Power and energy metering/logging.
+- Event and sensor data logging for maintenance.
+- Refined ambient light sensing and adaptive thresholds.
+- Cloud/IoT dashboard integration.
+- Solar power charging and battery management.
+
+4. CONCLUSION
+The project demonstrates time-windowed, light-aware streetlight control on LPC2148 hardware supported by Proteus simulation, and provides a solid base for future smart-lighting upgrades.

@@ -1,0 +1,61 @@
+ADAPTIVE STREETLIGHT AUTOMATION SYSTEM
+SYSTEM FLOWCHART
+
+[START]
+   |
+   v
+[Initialize LPC2148 & Clock/Peripherals]
+   |
+   v
+[Init LCD, RTC, ADC, GPIO, Keypad & EINT]
+   |
+   v
+[Read RTC Date & Time]
+   |
+   v
+[Display RTC Info on LCD]
+   |
+   v
+<External Interrupt (EINT0) Triggered?>
+   |
+   +--- YES ---> [Open RTC Menu]
+   |                 |
+   |                 v
+   |             [Read Keypad Input]
+   |                 |
+   |                 v
+   |             [Apply RTC Menu Action]
+   |                 |
+   |                 +-------------------+
+   |                                     |
+   +--- NO ------------------------------+
+   |
+   v
+<Current Time Inside Active Window?>
+   |
+   +--- NO ----> [Turn LED OFF] -------+
+   |                                   |
+   +--- YES ---> [Read LDR via ADC]    |
+                     |                 |
+                     v                 |
+                 [Compute Light Level] |
+                     |                 |
+                     v                 |
+                 <Light > Threshold?>  |
+                   |               |   |
+             YES --+               +-- NO
+             |                         |
+             v                         v
+       [Turn LED OFF]            [Turn LED ON]
+             |                         |
+             +------------+------------+
+                          |
+                          v
+                 (Repeat Main Loop)
+
+NOTES:
+- RTC date/time updates continuously on the LCD.
+- External interrupt enters RTC menu handling.
+- Time-window checks handle overnight intervals crossing midnight.
+- Streetlight LED stays OFF whenever outside the configured window.
+- Keep fixed RTC time/date setup disabled on normal boots when using VBAT backup.

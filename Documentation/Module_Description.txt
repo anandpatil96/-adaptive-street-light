@@ -1,0 +1,71 @@
+ADAPTIVE STREETLIGHT AUTOMATION SYSTEM
+FIRMWARE MODULE DESCRIPTION
+
+1. OVERVIEW
+The firmware is written in Embedded C for the LPC2148 and divided into modular source and header files to keep drivers clean, reusable, and easy to maintain.
+
+2. ADC MODULE
+Files: adc.c, adc.h, adc_defines.h
+Role: Configures ADC peripheral, selects channel, runs conversion, and returns digital values.
+Use: Reads the analog LDR signal for light sensing.
+
+3. DELAY MODULE
+Files: delay.c, delay.h
+Role: Provides software delay routines for timing-sensitive peripheral operations.
+Use: Used across LCD and hardware control paths.
+Note: Verify and adjust delay values on real LPC2148 hardware since Proteus timing can differ.
+
+4. GPIO AND LED MODULE
+Files: led_symbol.c, led_symbol.h, led_defines.h
+Role: Manages LED GPIO control and output state.
+Use: Drives the streetlight LED according to schedule and LDR light level.
+
+5. EXTERNAL INTERRUPT MODULE
+Files: eint0_irq.c, eint.h, eint_defines.h
+Role: Configures external interrupt and handles EINT0 service requests.
+Use: Enters the RTC menu when triggered.
+
+6. KEYPAD MODULE
+Files: kpm.c, kpm.h, kpm_defines.h
+Role: Configures matrix scan lines, detects key presses, and returns pressed key values.
+Use: Provides user input inside the RTC menu.
+Note: Confirm physical keypad key mapping against Proteus, as numeric positions can differ.
+
+7. LCD MODULE
+Files: lcd.c, lcd.h, lcd_defines.h, lcd_startup.c, lcd_startup.h
+Role: Initializes the LCD and handles command, character, and string writes.
+Use: Displays RTC data, menus, and status on the 16x2 display.
+
+8. LDR MODULE
+Files: ldr.c, ldr.h, ldr_defines.h
+Role: Processes ADC samples to estimate ambient light level.
+Use: Helps decide whether surroundings are bright or dark during active hours.
+
+9. PIN CONFIGURATION MODULE
+Files: pin_connect_block.c, pin_connect_block.h, pin_function_defines.h
+Role: Sets pin multiplexer (PINSEL) functions for GPIO and peripheral signals.
+Use: Wires MCU pins to LCD, LED, keypad, ADC, and interrupt hardware.
+
+10. RTC MODULE
+Files: rtc.c, rtc.h, rtc_defines.h, rtc_menu.c, rtc_menu.h, rtc_menu_defines.h
+Role: Initializes and reads RTC date/time and handles RTC menu editing.
+Use: Supplies clock data for scheduling and LCD display.
+Note: Do not run fixed SetRTCTimeInfo() or SetRTCDateInfo() calls on every startup when using RTC battery backup; see RTC_Battery_Backup.txt.
+
+11. SCHEDULING MODULE
+Files: time_window.c, time_window.h
+Role: Evaluates current RTC time against the configured window, including overnight ranges crossing midnight.
+Use: Gates ambient light sensing and streetlight activation.
+
+12. MAIN APPLICATION MODULE
+File: streetlight_main.c
+Role: Coordinates module initialization and executes the main control loop.
+Use: Ties RTC, time window, ADC/LDR, LCD, keypad, EINT, and LED logic together.
+
+13. SHARED HEADERS
+Files: defines.h, project_var.h, startup.h, types.h
+Role: Holds common macros, shared variables/declarations, startup definitions, and fixed-width/custom types.
+Use: Keeps types and constants consistent across all firmware files.
+
+14. SUMMARY
+A clear module split keeps low-level register details isolated from scheduling and menu logic, simplifying debugging and future feature additions.

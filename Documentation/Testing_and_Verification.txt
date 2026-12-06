@@ -1,0 +1,101 @@
+ADAPTIVE STREETLIGHT AUTOMATION SYSTEM
+TESTING AND VERIFICATION
+
+1. OVERVIEW
+This document outlines test procedures for checking all major functions of the Adaptive Streetlight Automation System, covering RTC display, menu interrupts, keypad entry, schedule windows, midnight wrap-around, LDR sensing, LED switching, battery backup, and delay timing.
+
+2. TEST SETUP
+Firmware Build:
+- Target MCU: LPC2148
+- Development IDE: Keil uVision
+- Language: Embedded C
+
+Simulation Environment:
+- Simulator: Proteus ISIS
+- Simulated MCU: LPC2138
+- Hex Image: MINI_PROJECT.hex
+
+3. TEST CASES
+
+TEST CASE 1: RTC TIME AND DATE DISPLAY
+Steps:
+1. Apply power to the system.
+2. Watch the 16x2 LCD.
+3. Verify date and time values appear and update.
+Expected Outcome: Current RTC information displays clearly on the LCD.
+
+TEST CASE 2: EXTERNAL INTERRUPT MENU ENTRY
+Steps:
+1. Let the system run in its normal loop.
+2. Press the external interrupt push button.
+3. Check whether the RTC menu opens.
+Expected Outcome: The interrupt enters the RTC menu cleanly.
+
+TEST CASE 3: KEYPAD INPUT IN MENU
+Steps:
+1. Open the RTC menu via external interrupt.
+2. Press menu keys on the 4x4 keypad.
+3. Observe menu selection and value changes.
+Expected Outcome: Keypad presses register as expected.
+Check Note: Confirm physical key layout vs. Proteus layout, especially keys 1, 2, 3 and 7, 8, 9.
+
+TEST CASE 4: SCHEDULE WINDOW CHECK
+Steps:
+1. Set an operating time window.
+2. Test behavior while current time is inside the window.
+3. Test behavior while current time is outside the window.
+Expected Outcome: LDR light checks and LED switching run only inside the window; LED stays OFF outside it.
+
+TEST CASE 5: OVERNIGHT WINDOW (CROSSING MIDNIGHT)
+Steps:
+1. Set a start and end window that crosses 00:00 (midnight).
+2. Test before midnight.
+3. Test after midnight.
+Expected Outcome: Schedule logic correctly recognizes active state both before and after midnight.
+
+TEST CASE 6: LDR LIGHT SENSING
+Steps:
+1. Keep system inside the active schedule window.
+2. Vary light falling on the LDR (bright vs. shaded/dark).
+3. Observe ADC output and computed light level.
+Expected Outcome: ADC and light-level readings respond to changing illumination.
+
+TEST CASE 7: STREETLIGHT LED RESPONSE
+Steps:
+1. Run inside the active window.
+2. Expose LDR to bright light above threshold, then darken below/at threshold.
+3. Observe the streetlight LED.
+Expected Outcome: LED turns OFF when light exceeds threshold, and turns ON when light is at or below threshold.
+
+TEST CASE 8: RTC BATTERY BACKUP RETENTION
+Steps:
+1. Program desired RTC date and time.
+2. Disable fixed RTC initialization calls in startup code.
+3. Keep backup battery connected to VBAT.
+4. Cut main power, wait, then restore main power.
+5. Check displayed time on LCD.
+Expected Outcome: RTC keeps advancing from its saved time across power loss when VBAT backup works.
+
+TEST CASE 9: HARDWARE DELAY TIMING
+Steps:
+1. Note timing behavior in Proteus ISIS.
+2. Flash and run on the LPC2148 board.
+3. Compare observed delays and tune delay constants if needed.
+Expected Outcome: Peripherals and UI transitions run with reliable timing on real hardware.
+
+4. SIMULATION VS. PHYSICAL HARDWARE VERIFICATION
+Proteus uses LPC2138 instead of LPC2148, so simulation alone cannot prove full hardware readiness. Explicitly verify on the LPC2148 board:
+- RTC battery backup retention
+- Physical keypad key mapping
+- Delay loop timing accuracy
+- ADC sensor readings
+- LCD display behavior
+- External interrupt triggering
+- LED output switching
+- Time-window scheduling
+
+5. RECORDING RESULTS
+Use these test cases as a checklist during verification. Log actual pass/fail observations from simulation and hardware runs, and only mark a test passed after verifying it on the target environment.
+
+6. SUMMARY
+Combining Proteus simulation with physical LPC2148 testing helps catch timing, layout, and peripheral issues early and confirms end-to-end system operation.

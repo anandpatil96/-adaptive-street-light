@@ -1,0 +1,47 @@
+ADAPTIVE STREETLIGHT AUTOMATION SYSTEM
+WORKING PRINCIPLE
+
+1. STARTUP AND INITIALIZATION
+- Power-up configures the LPC2148 and its peripherals.
+- GPIO pins are set up for LCD control/data, LED output, keypad lines, and connected hardware.
+- The ADC is initialized to sample the LDR channel.
+- The RTC is initialized to track date and time.
+- External interrupt input is configured to open the RTC menu.
+- Initial RTC data is shown on the LCD.
+
+2. RTC AND MENU OPERATION
+- The RTC continuously increments date and time registers.
+- Live time and date stay visible on the LCD during normal operation.
+- An external interrupt request lets the user enter the RTC menu.
+- Inside the menu, the 4x4 keypad provides numeric/navigation input.
+
+3. OPERATING WINDOW EVALUATION
+- The controller compares current RTC time against the configured start and end window.
+- When time is inside the window, the system proceeds to check ambient light.
+- When time is outside the window, the streetlight LED remains OFF.
+- Window logic handles intervals that span across midnight.
+
+4. AMBIENT LIGHT MEASUREMENT
+- During active hours, the controller reads the analog LDR output via the ADC.
+- Raw conversion data is processed to represent current light intensity.
+- The measured light level is compared against a defined threshold.
+
+5. STREETLIGHT SWITCHING LOGIC
+- Light level above threshold: LED turns OFF (bright enough).
+- Light level at or below threshold: LED turns ON (dark enough within active hours).
+
+6. MAIN LOOP CYCLE
+During normal execution, the firmware repeats these steps:
+- Read and display current RTC date and time.
+- Check whether current time is inside the active window.
+- If active, sample the LDR via ADC and compare against the threshold.
+- Switch the LED ON or OFF accordingly (or keep it OFF outside the window).
+
+7. PRESERVING TIME WITH BATTERY BACKUP
+When VBAT backup power is present, the RTC continues counting while main power is off. Avoid running fixed SetRTCTimeInfo() and SetRTCDateInfo() initialization calls on every startup so retained time is not overwritten.
+
+8. PRACTICAL HARDWARE CHECKS
+- Keep in mind that Proteus substitutes LPC2138 for the LPC2148 target.
+- Calibrate delay loops on physical hardware rather than relying solely on simulator timing.
+- Confirm physical keypad key numbering against your board layout.
+- Test RTC backup retention, ADC conversion, LCD display, and LED switching on the real board.
