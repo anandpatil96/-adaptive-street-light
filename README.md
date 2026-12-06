@@ -58,7 +58,7 @@ The schedule and the light threshold can be changed at run time from a **4x4 key
 ## 🏗️ System Architecture
 
 <div align="center">
-<img src="Documentation/system_architecture.png" alt="System architecture" width="100%"/>
+<img src="Documentation/System_Architecture.png" alt="System architecture" width="100%"/>
 </div>
 
 |Block|Elements|
