@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Adaptive Streetlight Automation System banner" width="100%"/>
+<img src="Documentation/Adaptive_Streetlight_Banner.png" alt="Adaptive Streetlight Automation System banner" width="100%"/>
 
 ![MCU](https://img.shields.io/badge/MCU-LPC2148-blue)
 ![Language](https://img.shields.io/badge/Language-Embedded%20C-orange)
