@@ -1,0 +1,22 @@
+# Keil uVision build output
+*.o
+*.d
+*.crf
+*.axf
+*.lst
+*.map
+*.lnp
+*.plg
+*.dep
+*.bak
+*.build_log.htm
+*.uvgui.*
+Objects/
+Listings/
+RTE/
+
+# Windows / editor files
+Thumbs.db
+Desktop.ini
+*.tmp
+.DS_Store
